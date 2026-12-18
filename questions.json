@@ -1,0 +1,107 @@
+[
+  {
+    "q": "Beynimiz reallığı necə qəbul edir?",
+    "a": ["Olduğu kimi", "Emal edərək", "Təsadüfi", "Yalnız gözlərlə"],
+    "time": 20,
+    "correct": [1],
+    "image": ""
+  },
+  {
+    "q": "Optik illüziyalar nəyi göstərir?",
+    "a": ["Görmə zəifliyini", "Yaddaşı", "Qavrayışın aldana bilməsini", "Eşitmə qabiliyyətini"],
+    "time": 20,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Sensasiya nədir?",
+    "a": ["İlkin duyğu qəbulu", "Xatırlama", "Qərarvermə", "Emosiya"],
+    "time": 20,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Görünməz Qorilla eksperimenti nəyi araşdırır?",
+    "a": ["Yaddaşı", "Diqqəti", "Emosiyanı", "Şəxsiyyəti"],
+    "time": 20,
+    "correct": [1],
+    "image": ""
+  },
+  {
+    "q": "Diqqətsizlik korluğu nədir?",
+    "a": ["Görmə itkisi", "Unutqanlıq", "Görünəni fərq etməmək", "Yuxululuq"],
+    "time": 20,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Stroop eksperimentində nəyi tapırıq?",
+    "a": ["Sözün mənasını", "Yazının rəngini", "Sözün sayını", "Şəkli"],
+    "time": 20,
+    "correct": [1],
+    "image": ""
+  },
+  {
+    "q": "Yaddaşımız necə işləyir?",
+    "a": ["Kamera kimi", "Dəyişməz", "Yenidənqurma ilə", "Yalnız şəkillərlə"],
+    "time": 20,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Yanlış xatirə nədir?",
+    "a": ["Təhrif olunmuş xatirə", "Dəqiq xatirə", "Yeni bilik", "Yuxu"],
+    "time": 20,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Elizabeth Loftus hansı sahəni araşdırıb?",
+    "a": ["Yuxu", "Yaddaş", "Musiqi", "İdman"],
+    "time": 20,
+    "correct": [1],
+    "image": ""
+  },
+  {
+    "q": "Confirmation Bias nədir?",
+    "a": ["Fikrimizi təsdiqləyən məlumatı seçmək", "Hər fikrə inanmaq", "Unutmaq", "Qərarsızlıq"],
+    "time": 20,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Anchoring Effect nədir?",
+    "a": ["İlk məlumatın təsiri", "Yaddaş itkisi", "Diqqət dağınıqlığı", "Emosional reaksiya"],
+    "time": 20,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Halo Effect nədir?",
+    "a": ["İnsanları ümumi təəssürata görə qiymətləndirmək", "İnsanları unutmaq", "Diqqəti itirmək", "Qorxu hissi"],
+    "time": 20,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Predictive Processing nəyi izah edir?",
+    "a": ["Beynin proqnoz yaratmasını", "Yuxu prosesini", "Emosiyaları", "Refleksləri"],
+    "time": 20,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Eyni hadisəni niyə fərqli xatırlayırıq?",
+    "a": ["Təcrübələrimiz fərqlidir", "Hadisə dəyişir", "Hamı unudur", "Yaddaş işləmir"],
+    "time": 20,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Tənqidi düşünmə nədir?",
+    "a": ["Hər şeyə inanmaq", "Məlumatı sorğulamaq", "Fikri əzbərləmək", "Müzakirədən qaçmaq"],
+    "time": 20,
+    "correct": [1],
+    "image": ""
+  }
+]

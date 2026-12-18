@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: beyin-quiz
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: HOST_KEY
+        value: beyin2026
+      - key: QUIZ_TITLE
+        value: "Beynimiz bizi necə aldadır?"
