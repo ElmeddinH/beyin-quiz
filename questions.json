@@ -8,9 +8,9 @@
   },
   {
     "q": "Optik illüziyalar nəyi göstərir?",
-    "a": ["Görmə zəifliyini", "Yaddaşı", "Qavrayışın aldana bilməsini", "Eşitmə qabiliyyətini"],
+    "a": ["Görmə zəifliyini", "Yaddaşı", "Eşitmə qabiliyyətini", "Qavrayışın aldana bilməsini"],
     "time": 20,
-    "correct": [2],
+    "correct": [3],
     "image": ""
   },
   {
@@ -22,16 +22,16 @@
   },
   {
     "q": "Görünməz Qorilla eksperimenti nəyi araşdırır?",
-    "a": ["Yaddaşı", "Diqqəti", "Emosiyanı", "Şəxsiyyəti"],
+    "a": ["Yaddaşı", "Emosiyanı", "Diqqəti", "Şəxsiyyəti"],
     "time": 20,
-    "correct": [1],
+    "correct": [2],
     "image": ""
   },
   {
     "q": "Diqqətsizlik korluğu nədir?",
-    "a": ["Görmə itkisi", "Unutqanlıq", "Görünəni fərq etməmək", "Yuxululuq"],
+    "a": ["Görmə itkisi", "Unutqanlıq", "Yuxululuq", "Görünəni fərq etməmək"],
     "time": 20,
-    "correct": [2],
+    "correct": [3],
     "image": ""
   },
   {
@@ -57,23 +57,23 @@
   },
   {
     "q": "Elizabeth Loftus hansı sahəni araşdırıb?",
-    "a": ["Yuxu", "Yaddaş", "Musiqi", "İdman"],
+    "a": ["Yuxu", "Musiqi", "İdman", "Yaddaş"],
+    "time": 20,
+    "correct": [3],
+    "image": ""
+  },
+  {
+    "q": "Confirmation Bias nədir?",
+    "a": ["Hər fikrə inanmaq", "Fikrimizi təsdiqləyən məlumatı seçmək", "Unutmaq", "Qərarsızlıq"],
     "time": 20,
     "correct": [1],
     "image": ""
   },
   {
-    "q": "Confirmation Bias nədir?",
-    "a": ["Fikrimizi təsdiqləyən məlumatı seçmək", "Hər fikrə inanmaq", "Unutmaq", "Qərarsızlıq"],
-    "time": 20,
-    "correct": [0],
-    "image": ""
-  },
-  {
     "q": "Anchoring Effect nədir?",
-    "a": ["İlk məlumatın təsiri", "Yaddaş itkisi", "Diqqət dağınıqlığı", "Emosional reaksiya"],
+    "a": ["Yaddaş itkisi", "Diqqət dağınıqlığı", "İlk məlumatın təsiri", "Emosional reaksiya"],
     "time": 20,
-    "correct": [0],
+    "correct": [2],
     "image": ""
   },
   {
@@ -85,16 +85,16 @@
   },
   {
     "q": "Predictive Processing nəyi izah edir?",
-    "a": ["Beynin proqnoz yaratmasını", "Yuxu prosesini", "Emosiyaları", "Refleksləri"],
+    "a": ["Yuxu prosesini", "Emosiyaları", "Refleksləri", "Beynin proqnoz yaratmasını"],
     "time": 20,
-    "correct": [0],
+    "correct": [3],
     "image": ""
   },
   {
     "q": "Eyni hadisəni niyə fərqli xatırlayırıq?",
-    "a": ["Təcrübələrimiz fərqlidir", "Hadisə dəyişir", "Hamı unudur", "Yaddaş işləmir"],
+    "a": ["Hadisə dəyişir", "Hamı unudur", "Təcrübələrimiz fərqlidir", "Yaddaş işləmir"],
     "time": 20,
-    "correct": [0],
+    "correct": [2],
     "image": ""
   },
   {
