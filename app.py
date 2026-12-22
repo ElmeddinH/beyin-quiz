@@ -20,7 +20,7 @@ from pathlib import Path
 import segno
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 BASE = Path(__file__).resolve().parent
@@ -429,9 +429,13 @@ app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 NOCACHE = {"Cache-Control": "no-store"}
 
-img_dir = BASE / "images"
-if img_dir.exists():
-    app.mount("/images", StaticFiles(directory=img_dir), name="images")
+@app.get("/images/{filename}")
+async def serve_image(filename: str):
+    safe = Path(filename).name
+    for p in (BASE / "images" / safe, BASE / safe):
+        if p.exists() and p.is_file():
+            return FileResponse(p, headers={"Cache-Control": "public, max-age=86400"})
+    raise HTTPException(404, "Şəkil tapılmadı")
 
 
 def check_key(key):

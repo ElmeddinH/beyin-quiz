@@ -1,422 +1,212 @@
 [
   {
     "q": "Tələbələrlə İş Mərkəzinin simvolu, yəni maskotu nədir?",
-    "a": [
-      "Qarabağ atı",
-      "Bayquş",
-      "Robot",
-      "Moto Moto"
-    ],
+    "a": ["Qarabağ atı", "Bayquş", "Robot", "Moto Moto"],
     "time": 10,
-    "correct": [
-      3
-    ],
+    "correct": [3],
     "image": ""
   },
   {
     "q": "Universitetdə günə başlamazdan əvvəl kimlə göz-gözə gəlirik?",
-    "a": [
-      "Rektorla",
-      "Mühafizəçi ilə",
-      "Face ID ilə",
-      "Dekanla"
-    ],
+    "a": ["Rektorla", "Mühafizəçi ilə", "Face ID ilə", "Dekanla"],
     "time": 10,
-    "correct": [
-      2
-    ],
+    "correct": [2],
     "image": ""
   },
   {
     "q": "Hansı bizim klublardan deyil?",
-    "a": [
-      "İntellektual Oyunlar Klubu",
-      "Yuxu Həvəskarları Klubu",
-      "Psixologiya Cəmiyyəti",
-      "Gənc Hüquqşünaslar Klubu"
-    ],
+    "a": ["İntellektual Oyunlar Klubu", "Yuxu Həvəskarları Klubu", "Psixologiya Cəmiyyəti", "Gənc Hüquqşünaslar Klubu"],
     "time": 20,
-    "correct": [
-      1
-    ],
+    "correct": [1],
     "image": ""
   },
   {
     "q": "“Prezident Kuboku” 5 km qaçışında (Xankəndi, 2026) kişilər arasında 1-ci yeri kim tutdu?",
-    "a": [
-      "Rektor Şahin Bayramov",
-      "QU müəllimi Şumvey Kleyson",
-      "Moto Moto",
-      "Hamı eyni anda finişə çatdı"
-    ],
+    "a": ["Rektor Şahin Bayramov", "QU müəllimi Şumvey Kleyson", "Moto Moto", "Hamı eyni anda finişə çatdı"],
     "time": 20,
-    "correct": [
-      1
-    ],
+    "correct": [1],
     "image": ""
   },
   {
     "q": "Universitetimizdə neçə əcnəbi tələbə təhsil alır?",
-    "a": [
-      "6",
-      "4",
-      "21",
-      "11"
-    ],
+    "a": ["6", "4", "21", "11"],
     "time": 20,
-    "correct": [
-      3
-    ],
+    "correct": [3],
     "image": ""
   },
   {
     "q": "Universitetdə 2025/2026-cı tədris ilindən hansı LMS platforması istifadə olunur?",
-    "a": [
-      "Moodle",
-      "Google Classroom",
-      "Canvas",
-      "Blackboard"
-    ],
+    "a": ["Moodle", "Google Classroom", "Canvas", "Blackboard"],
     "time": 10,
-    "correct": [
-      3
-    ],
+    "correct": [3],
     "image": ""
   },
   {
     "q": "İlk tədris ilində (2024/2025) universitetdə neçə fakültə fəaliyyət göstərirdi?",
-    "a": [
-      "4",
-      "9",
-      "7",
-      "6"
-    ],
+    "a": ["4", "9", "7", "6"],
     "time": 10,
-    "correct": [
-      3
-    ],
+    "correct": [3],
     "image": ""
   },
   {
     "q": "23 dekabr 2025-ci ildə Prezident hansı fakültənin yeni binasının təməlini qoydu?",
-    "a": [
-      "Mühəndislik",
-      "İncəsənət",
-      "Pedaqoji",
-      "Tibb və sağlamlıq elmləri"
-    ],
+    "a": ["Mühəndislik", "İncəsənət", "Pedaqoji", "Tibb və sağlamlıq elmləri"],
     "time": 20,
-    "correct": [
-      0
-    ],
+    "correct": [0],
     "image": ""
   },
   {
-    "q": "Əşyalar itəndə hara yaxınlaşmaq lazımdır?",
-    "a": [
-      "Tələbələrlə iş mərkəzi",
-      "Kitabxana",
-      "Sağlam həyat mərkəzi",
-      "Yataqxana komendantı"
-    ],
+    "q": "Təqaüd xəbərini elan qruplarında əsasən kim verir?",
+    "a": ["Könül xanım", "Rəşad müəllim", "Təhminə xanım", "Gülşən xanım"],
+    "time": 15,
+    "correct": [1],
+    "image": ""
+  },
+  {
+    "q": "Şəkildə gördüyünüz şəxslər hansı struktur bölmənin əməkdaşlarıdır?",
+    "a": ["Sağlam həyat mərkəzi", "İctimaiyyətlə əlaqələr şöbəsi", "Nəşriyyat və kitabxana mərkəzi", "Tələbələrlə iş mərkəzi"],
     "time": 20,
-    "correct": [
-      2
-    ],
+    "correct": [3],
+    "image": "staff.jpg"
+  },
+  {
+    "q": "Şaxta baba tələbələrə hansı hədiyyəni versəydi, ən çox sevinərdilər?",
+    "a": ["Yeni il corabı", "Qar kürəyi", "Şam ağacı", "Bütün imtahanlardan avtomatik keçid"],
+    "time": 15,
+    "correct": [3],
+    "image": ""
+  },
+  {
+    "q": "İmtahandan çıxan tələbəyə veriləcək ən təhlükəli sual hansıdır?",
+    "a": ["Haradan gəlirsən?", "Yemək yemisən?", "Necə yazdın?", "Hava necədir?"],
+    "time": 15,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Tələbənin ən çox gözlədiyi üç söz hansıdır?",
+    "a": ["Sabah dərsimiz var.", "Əlavə tapşırıq veriləcək.", "Bu gün dərs olmayacaq.", "İmtahan vaxtı dəyişib, daha tez olacaq."],
+    "time": 15,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Tələbənin ən böyük supergücü hansıdır?",
+    "a": ["Bir gündə 10 kitab oxumaq", "Hər dərsə hazır gəlmək", "Son gecə bütün mövzuları öyrənməyə çalışmaq", "İmtahan suallarını əvvəlcədən bilmək"],
+    "time": 15,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Tələbə “5 dəqiqəyə gəlirəm” deyirsə, bu nə deməkdir?",
+    "a": ["Artıq auditoriyadadır.", "Qapının qarşısındadır.", "Hələ hazırlaşır.", "Dərsdən çıxıb evə gedir."],
+    "time": 15,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Müəllim “Bu mövzunu keçən dərsdə izah etmişdim” deyəndə tələbənin daxili səsi nə deyir?",
+    "a": ["Əlbəttə, hər detalı xatırlayıram!", "Həmin dərsdə əlavə suallarım da var idi.", "Mən həmin dərsdə harada idim?", "Bu mövzunu yenidən keçək, zəhmət olmasa."],
+    "time": 15,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Yeni il ağacının altında adətən nə tapmaq istəyirik?",
+    "a": ["İmtahan bileti", "Dərs cədvəli", "Hədiyyə", "Davamiyyət jurnalı"],
+    "time": 10,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Şimal qütbündə yaşadığı təsəvvür edilən məşhur Yeni il personajı kimdir?",
+    "a": ["Şaxta baba", "Robin Hud", "Harri Potter", "Pinokkio"],
+    "time": 10,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Yeni il tədbirində vals ifa edən tələbələr hansı klubu təmsil edirlər?",
+    "a": ["Art klubu", "Kino klubu", "İntellekt klubu", "Rəqs klubu"],
+    "time": 15,
+    "correct": [3],
+    "image": ""
+  },
+  {
+    "q": "ÜOMG abreviaturasının açılışı nədir?",
+    "a": ["Ümumi orta uğur göstəricisi", "Universitet üzrə mövzu göstəricisi", "Ümumi orta müvəffəqiyyət göstəricisi", "Ümumi müəllim qiymətləndirmə göstəricisi"],
+    "time": 20,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Qarabağ Universitetinin təmirdən sonra açılışı nə vaxt olub?",
+    "a": ["8 noyabr 2024", "28 may 2024", "20 sentyabr 2024", "15 sentyabr 2024"],
+    "time": 20,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Qarabağ Universitetinin rəsmi internet səhifəsi hansıdır?",
+    "a": ["ku.edu.az", "karabakh.edu.az", "qarabagh.az", "student.az"],
+    "time": 15,
+    "correct": [1],
+    "image": ""
+  },
+  {
+    "q": "Qarabağ Universiteti ilk tədris ilinə neçə tələbə ilə başlayıb?",
+    "a": ["850", "1154", "1500", "2100"],
+    "time": 20,
+    "correct": [1],
+    "image": ""
+  },
+  {
+    "q": "Qarabağ Universitetinin yaradılması haqqında Sərəncam hansı tarixdə imzalanıb?",
+    "a": ["28 noyabr", "20 sentyabr", "8 noyabr", "15 iyun"],
+    "time": 20,
+    "correct": [0],
+    "image": ""
+  },
+  {
+    "q": "Qrup işində ən çox işləyən tələbənin vəzifəsi nədir?",
+    "a": ["Yalnız öz hissəsini hazırlamaq", "Təqdimat zamanı iştirak etmək", "Bütün qrupun əvəzinə layihəni hazırlamaq", "Qrupun adını seçmək"],
+    "time": 15,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Tələbə “Mən heç nə oxumamışam” deyirsə, imtahanda neçə bal toplayır?",
+    "a": ["0", "20", "50", "95"],
+    "time": 15,
+    "correct": [3],
+    "image": ""
+  },
+  {
+    "q": "Qar dənəciklərinin əksəriyyəti neçəguşəli kristal quruluşa malikdir?",
+    "a": ["4", "5", "6", "8"],
+    "time": 20,
+    "correct": [2],
+    "image": ""
+  },
+  {
+    "q": "Şaxtalı havada nəfəsimizin görünməsinin səbəbi nədir?",
+    "a": ["Nəfəsimizin donaraq buza çevrilməsi", "Nəfəsdəki su buxarının kondensasiyası", "Oksigenin rəng dəyişməsi", "Karbon qazının yanması"],
+    "time": 20,
+    "correct": [1],
+    "image": ""
+  },
+  {
+    "q": "Qar dənəciyinin formalaşması üçün atmosferdə əsasən nə lazımdır?",
+    "a": ["Toz və qum", "Su buxarı və uyğun temperatur şəraiti", "Günəş şüaları", "Duzlu su"],
+    "time": 20,
+    "correct": [1],
     "image": ""
   },
   {
     "q": "Universitetdə və yataqxanada ən çox şikayət olunan texniki problem hansıdır?",
-    "a": [
-      "Kondisioner",
-      "İnternet",
-      "Lift",
-      "Su təchizatı"
-    ],
+    "a": ["Kondisioner", "İnternet", "Lift", "Su təchizatı"],
     "time": 10,
-    "correct": [
-      1
-    ],
-    "image": ""
-  },
-  {
-    "q": "Dərslərdə qayıb limiti nə qədərdir?",
-    "a": [
-      "25%",
-      "10%",
-      "50%",
-      "Limit yoxdur"
-    ],
-    "time": 10,
-    "correct": [
-      0
-    ],
-    "image": ""
-  },
-  {
-    "q": "14–16 dekabr 2026-da universitetdə hansı həftə keçirildi?",
-    "a": [
-      "İmtahansız həftə",
-      "Yuxu həftəsi",
-      "Sorğu həftəsi",
-      "Pulsuz çay həftəsi"
-    ],
-    "time": 10,
-    "correct": [
-      2
-    ],
-    "image": ""
-  },
-  {
-    "q": "Qarabağ Universitetinin loqosunun içində hansı il yazılıb?",
-    "a": [
-      "1969",
-      "2023",
-      "2020",
-      "2024"
-    ],
-    "time": 20,
-    "correct": [
-      3
-    ],
-    "image": ""
-  },
-  {
-    "q": "Universitetin yaradılması (2023) və Pedaqoji İnstitut haqqında qərar (1973) eyni gün-ayda olub. Hansı?",
-    "a": [
-      "28 may",
-      "28 noyabr",
-      "20 sentyabr",
-      "12 noyabr"
-    ],
-    "time": 30,
-    "correct": [
-      1
-    ],
-    "image": ""
-  },
-  {
-    "q": "Universitetin tələbə yataqxanasında neçə mənzil var?",
-    "a": [
-      "537",
-      "13",
-      "3300",
-      "1200"
-    ],
-    "time": 20,
-    "correct": [
-      0
-    ],
-    "image": ""
-  },
-  {
-    "q": "Tələbələrlə İş Mərkəzində ən çox olan tələbə kimdir?",
-    "a": [
-      "Heydarov Elməddin",
-      "Hamı eyni dərəcədə",
-      "Heç kim, hamı onlayndır",
-      "Moto Moto"
-    ],
-    "time": 10,
-    "correct": [
-      0
-    ],
-    "image": ""
-  },
-  {
-    "q": "“Rebuild Garabagh” hakatonunda qalib olan Qarabağ Universiteti komandasının adı nədir?",
-    "a": [
-      "Chevir",
-      "VIGILIA",
-      "KhanAgro",
-      "Karabakh U:1"
-    ],
-    "time": 20,
-    "correct": [
-      2
-    ],
-    "image": ""
-  },
-  {
-    "q": "Azərkosmos müsabiqəsində “Ən yaxşı 3D modelləşdirmə” qazanan layihə hansı məkanın modelidir?",
-    "a": [
-      "Xankəndi Zəfər Parkı",
-      "Şuşa qalası",
-      "Universitetin yataqxanası",
-      "Cıdır düzü"
-    ],
-    "time": 20,
-    "correct": [
-      0
-    ],
-    "image": ""
-  },
-  {
-    "q": "Universitetin əcnəbi tələbələrinin ən çoxu hansı ölkədəndir?",
-    "a": [
-      "İndoneziya",
-      "Qazaxıstan",
-      "Özbəkistan",
-      "Pakistan"
-    ],
-    "time": 20,
-    "correct": [
-      3
-    ],
-    "image": ""
-  },
-  {
-    "q": "Rektorun açıqlamasına görə ilk qəbulda hər tələbəyə nə veriləcəkdi?",
-    "a": [
-      "Planşet",
-      "Smartfon",
-      "Velosiped",
-      "Noutbuk"
-    ],
-    "time": 10,
-    "correct": [
-      3
-    ],
-    "image": ""
-  },
-  {
-    "q": "Qarabağ Universitetinə qəbul hansı əsasla aparılır?",
-    "a": [
-      "Yalnız dövlət sifarişi (ödənişsiz)",
-      "Yalnız ödənişli",
-      "Yarı ödənişli, yarı ödənişsiz",
-      "Yalnız qrant müsabiqəsi"
-    ],
-    "time": 20,
-    "correct": [
-      0
-    ],
-    "image": ""
-  },
-  {
-    "q": "Universitetin açıldığı 20 sentyabr Azərbaycanda hansı gün kimi qeyd olunur?",
-    "a": [
-      "Müstəqillik Günü",
-      "Zəfər Günü",
-      "Dövlət Suverenliyi Günü",
-      "Dövlət Bayrağı Günü"
-    ],
-    "time": 20,
-    "correct": [
-      2
-    ],
-    "image": ""
-  },
-  {
-    "q": "İlk tədris ilində universitetdə hansı xüsusi tələbə qrupları yaradıldı?",
-    "a": [
-      "ADA qrupları",
-      "İDEA qrupları",
-      "SABAH qrupları",
-      "ASAN qrupları"
-    ],
-    "time": 10,
-    "correct": [
-      2
-    ],
-    "image": ""
-  },
-  {
-    "q": "Tibb və sağlamlıq elmləri fakültəsində tibb proqramı neçə illikdir?",
-    "a": [
-      "4 illik",
-      "5 illik",
-      "6 illik",
-      "7 illik"
-    ],
-    "time": 20,
-    "correct": [
-      2
-    ],
-    "image": ""
-  },
-  {
-    "q": "2026/2027-ci tədris ilindən mühəndislik üzrə ikili diplom proqramı hansı universitetlə başlayır?",
-    "a": [
-      "ODTÜ",
-      "Boğaziçi Universiteti",
-      "Hacı Bayram Veli Universiteti",
-      "İstanbul Texniki Universiteti"
-    ],
-    "time": 20,
-    "correct": [
-      3
-    ],
-    "image": ""
-  },
-  {
-    "q": "Plana görə Xocalıda universitetin hansı fakültəsi üçün yeni tədris binası tikiləcək?",
-    "a": [
-      "İncəsənət",
-      "Tibb və sağlamlıq",
-      "Kənd təsərrüfatı",
-      "Turizm"
-    ],
-    "time": 20,
-    "correct": [
-      2
-    ],
-    "image": ""
-  },
-  {
-    "q": "2026-cı il qəbulunda universitetin orta qəbul balı ilk dəfə hansı həddi keçdi?",
-    "a": [
-      "400",
-      "500",
-      "600",
-      "450"
-    ],
-    "time": 20,
-    "correct": [
-      1
-    ],
-    "image": ""
-  },
-  {
-    "q": "Universitetin Scopus nəşrləri 2024-də cəmi 6 idi. 2026-da neçə oldu?",
-    "a": [
-      "50",
-      "25",
-      "81",
-      "12"
-    ],
-    "time": 20,
-    "correct": [
-      0
-    ],
-    "image": ""
-  },
-  {
-    "q": "Rəsmi sayta görə Qarabağ Universiteti ilk tədris ilinə neçə tələbə ilə başlayıb?",
-    "a": [
-      "870",
-      "2152",
-      "1154",
-      "1000"
-    ],
-    "time": 20,
-    "correct": [
-      2
-    ],
-    "image": ""
-  },
-  {
-    "q": "“The WHY Talks” müzakirə platformasını hansı fakültə təşkil edir?",
-    "a": [
-      "Mühəndislik",
-      "Təbiət elmləri",
-      "İncəsənət",
-      "Biznes və iqtisadiyyat"
-    ],
-    "time": 20,
-    "correct": [
-      1
-    ],
+    "correct": [1],
     "image": ""
   }
 ]
