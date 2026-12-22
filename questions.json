@@ -30,10 +30,10 @@
   {
     "q": "Hansı bizim klublardan deyil?",
     "a": [
-      "İntellektual Oyunlar Klubu",
+      "İntellekt Klubu",
       "Yuxu Həvəskarları Klubu",
-      "Psixologiya Cəmiyyəti",
-      "Gənc Hüquqşünaslar Klubu"
+      "Debat Klubu",
+      "Musiqi Klubu"
     ],
     "time": 20,
     "correct": [
@@ -44,7 +44,7 @@
   {
     "q": "“Prezident Kuboku” 5 km qaçışında (Xankəndi, 2026) kişilər arasında 1-ci yeri kim tutdu?",
     "a": [
-      "Rektor Şahin Bayramov",
+      "Gəray Zeynallı",
       "QU müəllimi Şumvey Kleyson",
       "Moto Moto",
       "Hamı eyni anda finişə çatdı"
@@ -113,7 +113,7 @@
     "image": ""
   },
   {
-    "q": "23 dekabr 2025-ci ildə Prezident hansı fakültənin yeni binasının təməlini qoydu?",
+    "q": "23 dekabr 2025-ci ildə Prezident İlham Əliyev hansı fakültənin yeni binasının təməlini qoydu?",
     "a": [
       "Mühəndislik",
       "İncəsənət",
@@ -183,7 +183,7 @@
     "image": ""
   },
   {
-    "q": "Tələbənin ən çox gözlədiyi üç söz hansıdır?",
+    "q": "Tələbənin ən çox gözlədiyi cümlə hansıdır?",
     "a": [
       "Sabah dərsimiz var.",
       "Əlavə tapşırıq veriləcək.",
@@ -407,16 +407,16 @@
     "image": ""
   },
   {
-    "q": "Universitetdə və yataqxanada ən çox şikayət olunan texniki problem hansıdır?",
+    "q": "Qarabağ Universitetinin loqosunun içində hansı il yazılıb?",
     "a": [
-      "Kondisioner",
-      "İnternet",
-      "Lift",
-      "Su təchizatı"
+      "1969",
+      "2023",
+      "2020",
+      "2024"
     ],
-    "time": 10,
+    "time": 20,
     "correct": [
-      1
+      3
     ],
     "image": ""
   }
