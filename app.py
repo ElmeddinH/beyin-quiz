@@ -407,7 +407,7 @@ QUESTIONS = load_questions(BASE / "questions.json")
 GAME = Game(
     QUESTIONS,
     title="Qarabağ Universiteti — Viktorina",
-    double_last=int(os.environ.get("DOUBLE_LAST", "3")),
+    double_last=0,
     read_time=int(os.environ.get("READ_TIME", "5")),
 )
 
