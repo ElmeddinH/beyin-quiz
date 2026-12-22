@@ -58,16 +58,16 @@
   {
     "q": "Şəkildəki şəxs kimdir?",
     "a": [
-      "Könül Məmmədova",
-      "Lamiyə Məmmədova",
-      "Təhminə Əliyeva",
-      "Gülşən Həsənova"
+      "Emin Əmrullayev",
+      "Şahin Bayramov",
+      "Elmar Mustafayev",
+      "Samir Babayev"
     ],
     "time": 20,
     "correct": [
       1
     ],
-    "image": "lamiye.jpg",
+    "image": "shahin.jpg",
     "pixel_reveal": true
   },
   {
@@ -312,7 +312,7 @@
     "q": "Qarabağ Universitetinin rəsmi internet səhifəsi hansıdır?",
     "a": [
       "ku.edu.az",
-      "karabakh.edu.az",
+      "qu.edu.az",
       "qarabagh.az",
       "student.az"
     ],
