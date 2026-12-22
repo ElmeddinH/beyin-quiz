@@ -303,26 +303,28 @@
 
   /* Side Panel */
   .side-panel {
-    width: 310px;
+    width: 320px;
     max-height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 11px;
     background: var(--glass);
     border: 1px solid var(--glass-border);
     border-radius: 18px;
-    padding: 16px;
+    padding: 14px 15px;
     backdrop-filter: blur(12px);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     transition: all 0.25s ease;
-    overflow: hidden;
+    overflow-y: auto;
     flex-shrink: 0;
   }
+  .side-panel::-webkit-scrollbar { width: 5px; }
+  .side-panel::-webkit-scrollbar-thumb { background: rgba(245, 197, 66, 0.3); border-radius: 4px; }
   .side-panel.hidden {
     display: none;
   }
   .panel-title {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.9px;
@@ -334,12 +336,12 @@
 
   .winners-list {
     flex: 1;
-    min-height: 120px;
-    max-height: 320px;
+    min-height: 84px;
+    max-height: 185px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
     padding-right: 4px;
   }
   .winners-list::-webkit-scrollbar { width: 5px; }
@@ -419,6 +421,61 @@
   }
   .mini-btn:hover { background: rgba(245, 197, 66, 0.22); border-color: var(--gold); }
   .mini-btn.danger:hover { background: rgba(220, 38, 38, 0.3); border-color: #f87171; }
+
+  /* Color Filter Chips */
+  .color-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.55);
+    transition: all 0.16s ease;
+  }
+  .color-chip.active {
+    background: rgba(245, 197, 66, 0.16);
+    border-color: var(--gold);
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(245, 197, 66, 0.22);
+  }
+  .color-chip .swatch {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    flex-shrink: 0;
+  }
+  .color-chip .rm-x {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-left: 2px;
+  }
+  .color-chip .rm-x:hover { opacity: 1; color: #fca5a5; }
+  .add-color-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .color-picker-input {
+    width: 34px;
+    height: 28px;
+    padding: 0;
+    border: 1.5px solid var(--glass-border);
+    border-radius: 7px;
+    background: transparent;
+    cursor: pointer;
+  }
 
   /* Winner Modal */
   .modal-backdrop {
@@ -572,6 +629,18 @@
 
       <div class="divider"></div>
 
+      <div class="panel-title">
+        <span>🎨 Çarx rəngləri</span>
+        <button class="mini-btn" id="resetColorsBtn" style="padding:3px 8px;font-size:11px;">Standart</button>
+      </div>
+      <div class="color-filters" id="colorFilters"></div>
+      <div class="add-color-row">
+        <input type="color" id="customColorInput" class="color-picker-input" value="#eab308" title="Xüsusi rəng seç" />
+        <button class="mini-btn" id="addColorBtn" style="flex:1;padding:6px 10px;">+ Rəng əlavə et</button>
+      </div>
+
+      <div class="divider"></div>
+
       <div class="panel-title"><span>⚙️ Ayarlar</span></div>
       <div class="setting-group">
         <div class="setting-row">
@@ -700,16 +769,60 @@ function playWinFanfare() {
 }
 
 // ==========================================
-// Wheel State & Festive Palette
+// Wheel State & Customizable Festive Palette
 // ==========================================
-const PALETTE = [
-  { bg: "#b91c1c", fg: "#fff7ed" }, // Festive Crimson
-  { bg: "#14533e", fg: "#fef3c7" }, // Karabakh Emerald
-  { bg: "#d99b16", fg: "#1c1100" }, // Champagne Gold
-  { bg: "#1b365d", fg: "#f8fafc" }, // Winter Midnight Blue
-  { bg: "#881337", fg: "#fde68a" }, // Mulled Wine Burgundy
-  { bg: "#1e6b52", fg: "#ffffff" }, // Pine Green
+const DEFAULT_COLORS = [
+  { id: "white",    name: "Ağ",       hex: "#f8fafc", active: true  },
+  { id: "red",      name: "Qırmızı",  hex: "#c81e1e", active: true  },
+  { id: "green",    name: "Yaşıl",    hex: "#156147", active: true  },
+  { id: "gold",     name: "Qızılı",   hex: "#d99b16", active: false },
+  { id: "navy",     name: "Göy",      hex: "#1b365d", active: false },
+  { id: "burgundy", name: "Bordo",    hex: "#881337", active: false },
 ];
+
+let colorOptions = DEFAULT_COLORS.map(c => ({ ...c }));
+
+function getContrastText(hex) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.substring(0, 2), 16) || 0;
+  const g = parseInt(h.substring(2, 4), 16) || 0;
+  const b = parseInt(h.substring(4, 6), 16) || 0;
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.62 ? "#113d2e" : "#ffffff";
+}
+
+function getActivePalette() {
+  const active = colorOptions.filter(c => c.active);
+  const src = active.length ? active : [colorOptions[0]];
+  return src.map(c => ({ bg: c.hex, fg: getContrastText(c.hex) }));
+}
+
+function renderColorFilters() {
+  const wrap = document.getElementById("colorFilters");
+  wrap.innerHTML = "";
+  colorOptions.forEach((c, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "color-chip" + (c.active ? " active" : "");
+    btn.innerHTML = `<span class="swatch" style="background:${c.hex}"></span><span>${c.name}</span>${c.custom ? '<span class="rm-x" title="Sil">✕</span>' : ''}`;
+    btn.addEventListener("click", (e) => {
+      if (c.custom && e.target.classList.contains("rm-x")) {
+        const activeCount = colorOptions.filter(x => x.active).length;
+        if (c.active && activeCount <= 1) return;
+        colorOptions.splice(idx, 1);
+        renderColorFilters();
+        renderOffscreenWheel();
+        return;
+      }
+      const activeCount = colorOptions.filter(x => x.active).length;
+      if (c.active && activeCount <= 1) return; // keep at least 1 active color
+      c.active = !c.active;
+      renderColorFilters();
+      renderOffscreenWheel();
+    });
+    wrap.appendChild(btn);
+  });
+}
 
 let totalInitial = 210;
 let items = [];
@@ -807,10 +920,11 @@ function renderOffscreenWheel() {
   ctx.translate(cx, cy);
 
   // Draw slices
+  const activePalette = getActivePalette();
   for (let i = 0; i < n; i++) {
     const startA = i * arc;
     const endA = startA + arc;
-    const col = PALETTE[i % PALETTE.length];
+    const col = activePalette[i % activePalette.length];
 
     ctx.beginPath();
     ctx.moveTo(0, 0);
@@ -1322,7 +1436,27 @@ window.addEventListener("resize", () => {
 
 logoImg.onload = () => drawWheelFrame(performance.now());
 
+document.getElementById("resetColorsBtn").addEventListener("click", () => {
+  colorOptions = DEFAULT_COLORS.map(c => ({ ...c }));
+  renderColorFilters();
+  renderOffscreenWheel();
+});
+
+document.getElementById("addColorBtn").addEventListener("click", () => {
+  const hex = document.getElementById("customColorInput").value;
+  if (!hex) return;
+  const existing = colorOptions.find(c => c.hex.toLowerCase() === hex.toLowerCase());
+  if (existing) {
+    existing.active = true;
+  } else {
+    colorOptions.push({ id: "c_" + Date.now(), name: hex.toUpperCase(), hex, active: true, custom: true });
+  }
+  renderColorFilters();
+  renderOffscreenWheel();
+});
+
 // Boot
+renderColorFilters();
 initSnow();
 resizeFx();
 initItems(1, 210, false);
