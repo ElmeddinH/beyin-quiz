@@ -1,212 +1,437 @@
 [
   {
     "q": "Tələbələrlə İş Mərkəzinin simvolu, yəni maskotu nədir?",
-    "a": ["Qarabağ atı", "Bayquş", "Robot", "Moto Moto"],
+    "a": [
+      "Qarabağ atı",
+      "Bayquş",
+      "Robot",
+      "Moto Moto"
+    ],
     "time": 10,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
     "q": "Universitetdə günə başlamazdan əvvəl kimlə göz-gözə gəlirik?",
-    "a": ["Rektorla", "Mühafizəçi ilə", "Face ID ilə", "Dekanla"],
+    "a": [
+      "Rektorla",
+      "Mühafizəçi ilə",
+      "Face ID ilə",
+      "Dekanla"
+    ],
     "time": 10,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Hansı bizim klublardan deyil?",
-    "a": ["İntellektual Oyunlar Klubu", "Yuxu Həvəskarları Klubu", "Psixologiya Cəmiyyəti", "Gənc Hüquqşünaslar Klubu"],
+    "a": [
+      "İntellektual Oyunlar Klubu",
+      "Yuxu Həvəskarları Klubu",
+      "Psixologiya Cəmiyyəti",
+      "Gənc Hüquqşünaslar Klubu"
+    ],
     "time": 20,
-    "correct": [1],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
     "q": "“Prezident Kuboku” 5 km qaçışında (Xankəndi, 2026) kişilər arasında 1-ci yeri kim tutdu?",
-    "a": ["Rektor Şahin Bayramov", "QU müəllimi Şumvey Kleyson", "Moto Moto", "Hamı eyni anda finişə çatdı"],
+    "a": [
+      "Rektor Şahin Bayramov",
+      "QU müəllimi Şumvey Kleyson",
+      "Moto Moto",
+      "Hamı eyni anda finişə çatdı"
+    ],
     "time": 20,
-    "correct": [1],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
-    "q": "Universitetimizdə neçə əcnəbi tələbə təhsil alır?",
-    "a": ["6", "4", "21", "11"],
+    "q": "Şəkildəki şəxs kimdir?",
+    "a": [
+      "Könül Məmmədova",
+      "Lamiyə Məmmədova",
+      "Təhminə Əliyeva",
+      "Gülşən Həsənova"
+    ],
     "time": 20,
-    "correct": [3],
+    "correct": [
+      1
+    ],
+    "image": "lamiye.jpg",
+    "pixel_reveal": true
+  },
+  {
+    "q": "Universitetimizdə neçə əcnəbi tələbə təhsil alır?",
+    "a": [
+      "6",
+      "4",
+      "21",
+      "11"
+    ],
+    "time": 20,
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
     "q": "Universitetdə 2025/2026-cı tədris ilindən hansı LMS platforması istifadə olunur?",
-    "a": ["Moodle", "Google Classroom", "Canvas", "Blackboard"],
+    "a": [
+      "Moodle",
+      "Google Classroom",
+      "Canvas",
+      "Blackboard"
+    ],
     "time": 10,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
     "q": "İlk tədris ilində (2024/2025) universitetdə neçə fakültə fəaliyyət göstərirdi?",
-    "a": ["4", "9", "7", "6"],
+    "a": [
+      "4",
+      "9",
+      "7",
+      "6"
+    ],
     "time": 10,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
     "q": "23 dekabr 2025-ci ildə Prezident hansı fakültənin yeni binasının təməlini qoydu?",
-    "a": ["Mühəndislik", "İncəsənət", "Pedaqoji", "Tibb və sağlamlıq elmləri"],
+    "a": [
+      "Mühəndislik",
+      "İncəsənət",
+      "Pedaqoji",
+      "Tibb və sağlamlıq elmləri"
+    ],
     "time": 20,
-    "correct": [0],
+    "correct": [
+      0
+    ],
     "image": ""
   },
   {
     "q": "Təqaüd xəbərini elan qruplarında əsasən kim verir?",
-    "a": ["Könül xanım", "Rəşad müəllim", "Təhminə xanım", "Gülşən xanım"],
+    "a": [
+      "Könül xanım",
+      "Rəşad müəllim",
+      "Təhminə xanım",
+      "Gülşən xanım"
+    ],
     "time": 15,
-    "correct": [1],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
     "q": "Şəkildə gördüyünüz şəxslər hansı struktur bölmənin əməkdaşlarıdır?",
-    "a": ["Sağlam həyat mərkəzi", "İctimaiyyətlə əlaqələr şöbəsi", "Nəşriyyat və kitabxana mərkəzi", "Tələbələrlə iş mərkəzi"],
+    "a": [
+      "Sağlam həyat mərkəzi",
+      "İctimaiyyətlə əlaqələr şöbəsi",
+      "Nəşriyyat və kitabxana mərkəzi",
+      "Tələbələrlə iş mərkəzi"
+    ],
     "time": 20,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": "staff.jpg"
   },
   {
     "q": "Şaxta baba tələbələrə hansı hədiyyəni versəydi, ən çox sevinərdilər?",
-    "a": ["Yeni il corabı", "Qar kürəyi", "Şam ağacı", "Bütün imtahanlardan avtomatik keçid"],
+    "a": [
+      "Yeni il corabı",
+      "Qar kürəyi",
+      "Şam ağacı",
+      "Bütün imtahanlardan avtomatik keçid"
+    ],
     "time": 15,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
     "q": "İmtahandan çıxan tələbəyə veriləcək ən təhlükəli sual hansıdır?",
-    "a": ["Haradan gəlirsən?", "Yemək yemisən?", "Necə yazdın?", "Hava necədir?"],
+    "a": [
+      "Haradan gəlirsən?",
+      "Yemək yemisən?",
+      "Necə yazdın?",
+      "Hava necədir?"
+    ],
     "time": 15,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Tələbənin ən çox gözlədiyi üç söz hansıdır?",
-    "a": ["Sabah dərsimiz var.", "Əlavə tapşırıq veriləcək.", "Bu gün dərs olmayacaq.", "İmtahan vaxtı dəyişib, daha tez olacaq."],
+    "a": [
+      "Sabah dərsimiz var.",
+      "Əlavə tapşırıq veriləcək.",
+      "Bu gün dərs olmayacaq.",
+      "İmtahan vaxtı dəyişib, daha tez olacaq."
+    ],
     "time": 15,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Tələbənin ən böyük supergücü hansıdır?",
-    "a": ["Bir gündə 10 kitab oxumaq", "Hər dərsə hazır gəlmək", "Son gecə bütün mövzuları öyrənməyə çalışmaq", "İmtahan suallarını əvvəlcədən bilmək"],
+    "a": [
+      "Bir gündə 10 kitab oxumaq",
+      "Hər dərsə hazır gəlmək",
+      "Son gecə bütün mövzuları öyrənməyə çalışmaq",
+      "İmtahan suallarını əvvəlcədən bilmək"
+    ],
     "time": 15,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Tələbə “5 dəqiqəyə gəlirəm” deyirsə, bu nə deməkdir?",
-    "a": ["Artıq auditoriyadadır.", "Qapının qarşısındadır.", "Hələ hazırlaşır.", "Dərsdən çıxıb evə gedir."],
+    "a": [
+      "Artıq auditoriyadadır.",
+      "Qapının qarşısındadır.",
+      "Hələ hazırlaşır.",
+      "Dərsdən çıxıb evə gedir."
+    ],
     "time": 15,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Müəllim “Bu mövzunu keçən dərsdə izah etmişdim” deyəndə tələbənin daxili səsi nə deyir?",
-    "a": ["Əlbəttə, hər detalı xatırlayıram!", "Həmin dərsdə əlavə suallarım da var idi.", "Mən həmin dərsdə harada idim?", "Bu mövzunu yenidən keçək, zəhmət olmasa."],
+    "a": [
+      "Əlbəttə, hər detalı xatırlayıram!",
+      "Həmin dərsdə əlavə suallarım da var idi.",
+      "Mən həmin dərsdə harada idim?",
+      "Bu mövzunu yenidən keçək, zəhmət olmasa."
+    ],
     "time": 15,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Yeni il ağacının altında adətən nə tapmaq istəyirik?",
-    "a": ["İmtahan bileti", "Dərs cədvəli", "Hədiyyə", "Davamiyyət jurnalı"],
+    "a": [
+      "İmtahan bileti",
+      "Dərs cədvəli",
+      "Hədiyyə",
+      "Davamiyyət jurnalı"
+    ],
     "time": 10,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Şimal qütbündə yaşadığı təsəvvür edilən məşhur Yeni il personajı kimdir?",
-    "a": ["Şaxta baba", "Robin Hud", "Harri Potter", "Pinokkio"],
+    "a": [
+      "Şaxta baba",
+      "Robin Hud",
+      "Harri Potter",
+      "Pinokkio"
+    ],
     "time": 10,
-    "correct": [0],
+    "correct": [
+      0
+    ],
     "image": ""
   },
   {
     "q": "Yeni il tədbirində vals ifa edən tələbələr hansı klubu təmsil edirlər?",
-    "a": ["Art klubu", "Kino klubu", "İntellekt klubu", "Rəqs klubu"],
+    "a": [
+      "Art klubu",
+      "Kino klubu",
+      "İntellekt klubu",
+      "Rəqs klubu"
+    ],
     "time": 15,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
     "q": "ÜOMG abreviaturasının açılışı nədir?",
-    "a": ["Ümumi orta uğur göstəricisi", "Universitet üzrə mövzu göstəricisi", "Ümumi orta müvəffəqiyyət göstəricisi", "Ümumi müəllim qiymətləndirmə göstəricisi"],
+    "a": [
+      "Ümumi orta uğur göstəricisi",
+      "Universitet üzrə mövzu göstəricisi",
+      "Ümumi orta müvəffəqiyyət göstəricisi",
+      "Ümumi müəllim qiymətləndirmə göstəricisi"
+    ],
     "time": 20,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Qarabağ Universitetinin təmirdən sonra açılışı nə vaxt olub?",
-    "a": ["8 noyabr 2024", "28 may 2024", "20 sentyabr 2024", "15 sentyabr 2024"],
+    "a": [
+      "8 noyabr 2024",
+      "28 may 2024",
+      "20 sentyabr 2024",
+      "15 sentyabr 2024"
+    ],
     "time": 20,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Qarabağ Universitetinin rəsmi internet səhifəsi hansıdır?",
-    "a": ["ku.edu.az", "karabakh.edu.az", "qarabagh.az", "student.az"],
+    "a": [
+      "ku.edu.az",
+      "karabakh.edu.az",
+      "qarabagh.az",
+      "student.az"
+    ],
     "time": 15,
-    "correct": [1],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
     "q": "Qarabağ Universiteti ilk tədris ilinə neçə tələbə ilə başlayıb?",
-    "a": ["850", "1154", "1500", "2100"],
+    "a": [
+      "850",
+      "1154",
+      "1500",
+      "2100"
+    ],
     "time": 20,
-    "correct": [1],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
     "q": "Qarabağ Universitetinin yaradılması haqqında Sərəncam hansı tarixdə imzalanıb?",
-    "a": ["28 noyabr", "20 sentyabr", "8 noyabr", "15 iyun"],
+    "a": [
+      "28 noyabr",
+      "20 sentyabr",
+      "8 noyabr",
+      "15 iyun"
+    ],
     "time": 20,
-    "correct": [0],
+    "correct": [
+      0
+    ],
     "image": ""
   },
   {
     "q": "Qrup işində ən çox işləyən tələbənin vəzifəsi nədir?",
-    "a": ["Yalnız öz hissəsini hazırlamaq", "Təqdimat zamanı iştirak etmək", "Bütün qrupun əvəzinə layihəni hazırlamaq", "Qrupun adını seçmək"],
+    "a": [
+      "Yalnız öz hissəsini hazırlamaq",
+      "Təqdimat zamanı iştirak etmək",
+      "Bütün qrupun əvəzinə layihəni hazırlamaq",
+      "Qrupun adını seçmək"
+    ],
     "time": 15,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Tələbə “Mən heç nə oxumamışam” deyirsə, imtahanda neçə bal toplayır?",
-    "a": ["0", "20", "50", "95"],
+    "a": [
+      "0",
+      "20",
+      "50",
+      "95"
+    ],
     "time": 15,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
     "q": "Qar dənəciklərinin əksəriyyəti neçəguşəli kristal quruluşa malikdir?",
-    "a": ["4", "5", "6", "8"],
+    "a": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
     "time": 20,
-    "correct": [2],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
     "q": "Şaxtalı havada nəfəsimizin görünməsinin səbəbi nədir?",
-    "a": ["Nəfəsimizin donaraq buza çevrilməsi", "Nəfəsdəki su buxarının kondensasiyası", "Oksigenin rəng dəyişməsi", "Karbon qazının yanması"],
+    "a": [
+      "Nəfəsimizin donaraq buza çevrilməsi",
+      "Nəfəsdəki su buxarının kondensasiyası",
+      "Oksigenin rəng dəyişməsi",
+      "Karbon qazının yanması"
+    ],
     "time": 20,
-    "correct": [1],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
     "q": "Qar dənəciyinin formalaşması üçün atmosferdə əsasən nə lazımdır?",
-    "a": ["Toz və qum", "Su buxarı və uyğun temperatur şəraiti", "Günəş şüaları", "Duzlu su"],
+    "a": [
+      "Toz və qum",
+      "Su buxarı və uyğun temperatur şəraiti",
+      "Günəş şüaları",
+      "Duzlu su"
+    ],
     "time": 20,
-    "correct": [1],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
     "q": "Universitetdə və yataqxanada ən çox şikayət olunan texniki problem hansıdır?",
-    "a": ["Kondisioner", "İnternet", "Lift", "Su təchizatı"],
+    "a": [
+      "Kondisioner",
+      "İnternet",
+      "Lift",
+      "Su təchizatı"
+    ],
     "time": 10,
-    "correct": [1],
+    "correct": [
+      1
+    ],
     "image": ""
   }
 ]

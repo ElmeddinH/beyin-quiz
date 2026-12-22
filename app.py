@@ -48,6 +48,7 @@ def load_questions(path: Path):
             "time": t if t > 0 else 20,
             "correct": correct,
             "image": str(item.get("image", "") or "").strip(),
+            "pixel_reveal": bool(item.get("pixel_reveal", False)),
         })
     return qs
 
@@ -263,7 +264,7 @@ class Game:
         q = self.questions[self.qi]
         d = {"n": [bool(a) for a in q["a"]], "time": q["time"], "double": q["double"]}
         if full:
-            d.update(q=q["q"], a=q["a"], image=q["image"])
+            d.update(q=q["q"], a=q["a"], image=q["image"], pixel_reveal=q.get("pixel_reveal", False))
         return d
 
     def host_view(self):
@@ -591,7 +592,7 @@ async def api_host_action(req: Request, key: str):
     elif act == "new_game":
         g.reset(keep_players=False, new_pin=True)
     if g._broadcast_needed:
-        await g.broadcast_all()
+        asyncio.create_task(g.broadcast_all())
     return {"ok": True, "phase": g.phase}
 
 
@@ -753,6 +754,36 @@ async function act(action,extra={}){if(busy)return;busy=true;M.init();
 const nextBtn=t=>`<button class="btn" onclick="act('next')">${t}</button>`;
 function hostTop(left,right=''){return `<div class="top"><span class="badge">${left}</span>${right}</div>`;}
 function tiles(q,correct){return `<div class="grid">${q.a.map((a,i)=>a?`<div class="ans c${i} ${correct&&!correct.includes(i)?'dim':''}"><span class="shape">${SHAPE[i]}</span><span>${esc(a)}</span>${correct&&correct.includes(i)?'<span class="ok">✓</span>':''}</div>`:'<div></div>').join('')}</div>`;}
+let pixIv=null;
+function startPixelReveal(src,totalMs){
+ clearInterval(pixIv);
+ const cv=$('#pix');if(!cv)return;
+ const img=new Image();img.crossOrigin='anonymous';
+ img.onload=()=>{
+  const maxH=Math.min(Math.round(window.innerHeight*0.38),360);
+  const ratio=img.naturalWidth/img.naturalHeight;
+  const H=maxH,W=Math.round(H*ratio);
+  cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');
+  const off=document.createElement('canvas');
+  const octx=off.getContext('2d');
+  const draw=()=>{
+   const rem=Math.max(0,deadline-performance.now());
+   const p=Math.min(1,Math.max(0,1-rem/totalMs));
+   const cols=p>=0.92?W:Math.max(7,Math.round(7*Math.pow(W/7,Math.pow(p,1.45))));
+   const rows=Math.max(7,Math.round(cols/ratio));
+   off.width=cols;off.height=rows;
+   octx.imageSmoothingEnabled=true;
+   octx.drawImage(img,0,0,cols,rows);
+   ctx.imageSmoothingEnabled=(p>=0.92);
+   ctx.clearRect(0,0,W,H);
+   ctx.drawImage(off,0,0,cols,rows,0,0,W,H);
+   if(p>=0.95||!S||S.phase!=='question')clearInterval(pixIv);
+  };
+  draw();pixIv=setInterval(draw,250);
+ };
+ img.src=src;
+}
 function confetti(n=140){const cols=['#e21b3c','#1368ce','#d89e00','#26890c','#fff'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='confetti';
  c.style.left=Math.random()*100+'vw';c.style.background=cols[i%5];c.style.animationDuration=(2.5+Math.random()*3)+'s';c.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),7000);}}
 function render(){
@@ -772,10 +803,13 @@ function render(){
   M.stop();M.ding();return;}
  if(S.phase==='question'){
   deadline=performance.now()+S.remaining_ms;
+  const imgSrc=q.image?(q.image.startsWith('http')?q.image:'/images/'+q.image):'';
+  const mediaHtml=imgSrc?(q.pixel_reveal?`<canvas id="pix" class="qimg" style="image-rendering:pixelated;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.35)"></canvas>`:`<img class="qimg" src="${esc(imgSrc)}">`):'';
   a.innerHTML=`<div class="top"><span></span>${nextBtn('Keç')}</div><div class="card qbox">${esc(q.q)}</div>
   <div class="mid"><div class="timer" id="tm">${Math.ceil(S.remaining_ms/1000)}</div>
-  ${q.image?`<img class="qimg" src="${esc(q.image.startsWith('http')?q.image:'/images/'+q.image)}">`:''}
+  ${mediaHtml}
   <div class="acnt"><b id="ac">${S.answered}</b>Cavab</div></div>`+tiles(q,null);
+  if(imgSrc&&q.pixel_reveal){startPixelReveal(imgSrc,q.time*1000);}
   M.play('question');return;}
  if(S.phase==='reveal'){
   const mx=Math.max(1,...S.counts);
