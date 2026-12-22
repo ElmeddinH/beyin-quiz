@@ -1,107 +1,422 @@
 [
   {
-    "q": "Beynimiz reallığı necə qəbul edir?",
-    "a": ["Olduğu kimi", "Emal edərək", "Təsadüfi", "Yalnız gözlərlə"],
-    "time": 20,
-    "correct": [1],
+    "q": "Tələbələrlə İş Mərkəzinin simvolu, yəni maskotu nədir?",
+    "a": [
+      "Qarabağ atı",
+      "Bayquş",
+      "Robot",
+      "Moto Moto"
+    ],
+    "time": 10,
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
-    "q": "Optik illüziyalar nəyi göstərir?",
-    "a": ["Görmə zəifliyini", "Yaddaşı", "Eşitmə qabiliyyətini", "Qavrayışın aldana bilməsini"],
-    "time": 20,
-    "correct": [3],
+    "q": "Universitetdə günə başlamazdan əvvəl kimlə göz-gözə gəlirik?",
+    "a": [
+      "Rektorla",
+      "Mühafizəçi ilə",
+      "Face ID ilə",
+      "Dekanla"
+    ],
+    "time": 10,
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
-    "q": "Sensasiya nədir?",
-    "a": ["İlkin duyğu qəbulu", "Xatırlama", "Qərarvermə", "Emosiya"],
+    "q": "Hansı bizim klublardan deyil?",
+    "a": [
+      "İntellektual Oyunlar Klubu",
+      "Yuxu Həvəskarları Klubu",
+      "Psixologiya Cəmiyyəti",
+      "Gənc Hüquqşünaslar Klubu"
+    ],
     "time": 20,
-    "correct": [0],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
-    "q": "Görünməz Qorilla eksperimenti nəyi araşdırır?",
-    "a": ["Yaddaşı", "Emosiyanı", "Diqqəti", "Şəxsiyyəti"],
+    "q": "“Prezident Kuboku” 5 km qaçışında (Xankəndi, 2026) kişilər arasında 1-ci yeri kim tutdu?",
+    "a": [
+      "Rektor Şahin Bayramov",
+      "QU müəllimi Şumvey Kleyson",
+      "Moto Moto",
+      "Hamı eyni anda finişə çatdı"
+    ],
     "time": 20,
-    "correct": [2],
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
-    "q": "Diqqətsizlik korluğu nədir?",
-    "a": ["Görmə itkisi", "Unutqanlıq", "Yuxululuq", "Görünəni fərq etməmək"],
+    "q": "Universitetimizdə neçə əcnəbi tələbə təhsil alır?",
+    "a": [
+      "6",
+      "4",
+      "21",
+      "11"
+    ],
     "time": 20,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
-    "q": "Stroop eksperimentində nəyi tapırıq?",
-    "a": ["Sözün mənasını", "Yazının rəngini", "Sözün sayını", "Şəkli"],
-    "time": 20,
-    "correct": [1],
+    "q": "Universitetdə 2025/2026-cı tədris ilindən hansı LMS platforması istifadə olunur?",
+    "a": [
+      "Moodle",
+      "Google Classroom",
+      "Canvas",
+      "Blackboard"
+    ],
+    "time": 10,
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
-    "q": "Yaddaşımız necə işləyir?",
-    "a": ["Kamera kimi", "Dəyişməz", "Yenidənqurma ilə", "Yalnız şəkillərlə"],
-    "time": 20,
-    "correct": [2],
+    "q": "İlk tədris ilində (2024/2025) universitetdə neçə fakültə fəaliyyət göstərirdi?",
+    "a": [
+      "4",
+      "9",
+      "7",
+      "6"
+    ],
+    "time": 10,
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
-    "q": "Yanlış xatirə nədir?",
-    "a": ["Təhrif olunmuş xatirə", "Dəqiq xatirə", "Yeni bilik", "Yuxu"],
+    "q": "23 dekabr 2025-ci ildə Prezident hansı fakültənin yeni binasının təməlini qoydu?",
+    "a": [
+      "Mühəndislik",
+      "İncəsənət",
+      "Pedaqoji",
+      "Tibb və sağlamlıq elmləri"
+    ],
     "time": 20,
-    "correct": [0],
+    "correct": [
+      0
+    ],
     "image": ""
   },
   {
-    "q": "Elizabeth Loftus hansı sahəni araşdırıb?",
-    "a": ["Yuxu", "Musiqi", "İdman", "Yaddaş"],
+    "q": "Əşyalar itəndə hara yaxınlaşmaq lazımdır?",
+    "a": [
+      "Tələbələrlə iş mərkəzi",
+      "Kitabxana",
+      "Sağlam həyat mərkəzi",
+      "Yataqxana komendantı"
+    ],
     "time": 20,
-    "correct": [3],
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
-    "q": "Confirmation Bias nədir?",
-    "a": ["Hər fikrə inanmaq", "Fikrimizi təsdiqləyən məlumatı seçmək", "Unutmaq", "Qərarsızlıq"],
-    "time": 20,
-    "correct": [1],
+    "q": "Universitetdə və yataqxanada ən çox şikayət olunan texniki problem hansıdır?",
+    "a": [
+      "Kondisioner",
+      "İnternet",
+      "Lift",
+      "Su təchizatı"
+    ],
+    "time": 10,
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
-    "q": "Anchoring Effect nədir?",
-    "a": ["Yaddaş itkisi", "Diqqət dağınıqlığı", "İlk məlumatın təsiri", "Emosional reaksiya"],
-    "time": 20,
-    "correct": [2],
+    "q": "Dərslərdə qayıb limiti nə qədərdir?",
+    "a": [
+      "25%",
+      "10%",
+      "50%",
+      "Limit yoxdur"
+    ],
+    "time": 10,
+    "correct": [
+      0
+    ],
     "image": ""
   },
   {
-    "q": "Halo Effect nədir?",
-    "a": ["İnsanları ümumi təəssürata görə qiymətləndirmək", "İnsanları unutmaq", "Diqqəti itirmək", "Qorxu hissi"],
-    "time": 20,
-    "correct": [0],
+    "q": "14–16 dekabr 2026-da universitetdə hansı həftə keçirildi?",
+    "a": [
+      "İmtahansız həftə",
+      "Yuxu həftəsi",
+      "Sorğu həftəsi",
+      "Pulsuz çay həftəsi"
+    ],
+    "time": 10,
+    "correct": [
+      2
+    ],
     "image": ""
   },
   {
-    "q": "Predictive Processing nəyi izah edir?",
-    "a": ["Yuxu prosesini", "Emosiyaları", "Refleksləri", "Beynin proqnoz yaratmasını"],
+    "q": "Qarabağ Universitetinin loqosunun içində hansı il yazılıb?",
+    "a": [
+      "1969",
+      "2023",
+      "2020",
+      "2024"
+    ],
     "time": 20,
-    "correct": [3],
+    "correct": [
+      3
+    ],
     "image": ""
   },
   {
-    "q": "Eyni hadisəni niyə fərqli xatırlayırıq?",
-    "a": ["Hadisə dəyişir", "Hamı unudur", "Təcrübələrimiz fərqlidir", "Yaddaş işləmir"],
-    "time": 20,
-    "correct": [2],
+    "q": "Universitetin yaradılması (2023) və Pedaqoji İnstitut haqqında qərar (1973) eyni gün-ayda olub. Hansı?",
+    "a": [
+      "28 may",
+      "28 noyabr",
+      "20 sentyabr",
+      "12 noyabr"
+    ],
+    "time": 30,
+    "correct": [
+      1
+    ],
     "image": ""
   },
   {
-    "q": "Tənqidi düşünmə nədir?",
-    "a": ["Hər şeyə inanmaq", "Məlumatı sorğulamaq", "Fikri əzbərləmək", "Müzakirədən qaçmaq"],
+    "q": "Universitetin tələbə yataqxanasında neçə mənzil var?",
+    "a": [
+      "537",
+      "13",
+      "3300",
+      "1200"
+    ],
     "time": 20,
-    "correct": [1],
+    "correct": [
+      0
+    ],
+    "image": ""
+  },
+  {
+    "q": "Tələbələrlə İş Mərkəzində ən çox olan tələbə kimdir?",
+    "a": [
+      "Heydarov Elməddin",
+      "Hamı eyni dərəcədə",
+      "Heç kim, hamı onlayndır",
+      "Moto Moto"
+    ],
+    "time": 10,
+    "correct": [
+      0
+    ],
+    "image": ""
+  },
+  {
+    "q": "“Rebuild Garabagh” hakatonunda qalib olan Qarabağ Universiteti komandasının adı nədir?",
+    "a": [
+      "Chevir",
+      "VIGILIA",
+      "KhanAgro",
+      "Karabakh U:1"
+    ],
+    "time": 20,
+    "correct": [
+      2
+    ],
+    "image": ""
+  },
+  {
+    "q": "Azərkosmos müsabiqəsində “Ən yaxşı 3D modelləşdirmə” qazanan layihə hansı məkanın modelidir?",
+    "a": [
+      "Xankəndi Zəfər Parkı",
+      "Şuşa qalası",
+      "Universitetin yataqxanası",
+      "Cıdır düzü"
+    ],
+    "time": 20,
+    "correct": [
+      0
+    ],
+    "image": ""
+  },
+  {
+    "q": "Universitetin əcnəbi tələbələrinin ən çoxu hansı ölkədəndir?",
+    "a": [
+      "İndoneziya",
+      "Qazaxıstan",
+      "Özbəkistan",
+      "Pakistan"
+    ],
+    "time": 20,
+    "correct": [
+      3
+    ],
+    "image": ""
+  },
+  {
+    "q": "Rektorun açıqlamasına görə ilk qəbulda hər tələbəyə nə veriləcəkdi?",
+    "a": [
+      "Planşet",
+      "Smartfon",
+      "Velosiped",
+      "Noutbuk"
+    ],
+    "time": 10,
+    "correct": [
+      3
+    ],
+    "image": ""
+  },
+  {
+    "q": "Qarabağ Universitetinə qəbul hansı əsasla aparılır?",
+    "a": [
+      "Yalnız dövlət sifarişi (ödənişsiz)",
+      "Yalnız ödənişli",
+      "Yarı ödənişli, yarı ödənişsiz",
+      "Yalnız qrant müsabiqəsi"
+    ],
+    "time": 20,
+    "correct": [
+      0
+    ],
+    "image": ""
+  },
+  {
+    "q": "Universitetin açıldığı 20 sentyabr Azərbaycanda hansı gün kimi qeyd olunur?",
+    "a": [
+      "Müstəqillik Günü",
+      "Zəfər Günü",
+      "Dövlət Suverenliyi Günü",
+      "Dövlət Bayrağı Günü"
+    ],
+    "time": 20,
+    "correct": [
+      2
+    ],
+    "image": ""
+  },
+  {
+    "q": "İlk tədris ilində universitetdə hansı xüsusi tələbə qrupları yaradıldı?",
+    "a": [
+      "ADA qrupları",
+      "İDEA qrupları",
+      "SABAH qrupları",
+      "ASAN qrupları"
+    ],
+    "time": 10,
+    "correct": [
+      2
+    ],
+    "image": ""
+  },
+  {
+    "q": "Tibb və sağlamlıq elmləri fakültəsində tibb proqramı neçə illikdir?",
+    "a": [
+      "4 illik",
+      "5 illik",
+      "6 illik",
+      "7 illik"
+    ],
+    "time": 20,
+    "correct": [
+      2
+    ],
+    "image": ""
+  },
+  {
+    "q": "2026/2027-ci tədris ilindən mühəndislik üzrə ikili diplom proqramı hansı universitetlə başlayır?",
+    "a": [
+      "ODTÜ",
+      "Boğaziçi Universiteti",
+      "Hacı Bayram Veli Universiteti",
+      "İstanbul Texniki Universiteti"
+    ],
+    "time": 20,
+    "correct": [
+      3
+    ],
+    "image": ""
+  },
+  {
+    "q": "Plana görə Xocalıda universitetin hansı fakültəsi üçün yeni tədris binası tikiləcək?",
+    "a": [
+      "İncəsənət",
+      "Tibb və sağlamlıq",
+      "Kənd təsərrüfatı",
+      "Turizm"
+    ],
+    "time": 20,
+    "correct": [
+      2
+    ],
+    "image": ""
+  },
+  {
+    "q": "2026-cı il qəbulunda universitetin orta qəbul balı ilk dəfə hansı həddi keçdi?",
+    "a": [
+      "400",
+      "500",
+      "600",
+      "450"
+    ],
+    "time": 20,
+    "correct": [
+      1
+    ],
+    "image": ""
+  },
+  {
+    "q": "Universitetin Scopus nəşrləri 2024-də cəmi 6 idi. 2026-da neçə oldu?",
+    "a": [
+      "50",
+      "25",
+      "81",
+      "12"
+    ],
+    "time": 20,
+    "correct": [
+      0
+    ],
+    "image": ""
+  },
+  {
+    "q": "Rəsmi sayta görə Qarabağ Universiteti ilk tədris ilinə neçə tələbə ilə başlayıb?",
+    "a": [
+      "870",
+      "2152",
+      "1154",
+      "1000"
+    ],
+    "time": 20,
+    "correct": [
+      2
+    ],
+    "image": ""
+  },
+  {
+    "q": "“The WHY Talks” müzakirə platformasını hansı fakültə təşkil edir?",
+    "a": [
+      "Mühəndislik",
+      "Təbiət elmləri",
+      "İncəsənət",
+      "Biznes və iqtisadiyyat"
+    ],
+    "time": 20,
+    "correct": [
+      1
+    ],
     "image": ""
   }
 ]

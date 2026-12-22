@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Beynimiz bizi necə aldadır? — Bulud (Render.com) üçün Kahoot tipli canlı viktorina serveri.
-Oyunçu limiti yoxdur (50–200+ iştirakçı üçün optimallaşdırılıb).
+200+ eyni anda oyunçu üçün WebSocket push + avtomatik HTTP fallback arxitekturası.
 
 İşə salma (Render):
     uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1
@@ -18,7 +18,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import segno
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -68,6 +68,8 @@ class Game:
         self.link_mode = "internet"
         self.version = 0
         self.players = {}
+        self.sockets: dict[str, WebSocket] = {}
+        self._broadcast_needed = False
         self.reset(keep_players=False)
         if self.join_url:
             self._build_qr()
@@ -104,10 +106,12 @@ class Game:
             self.players = {}
             self.cids = {}
         self.names = {p["name"].lower() for p in self.players.values() if not p["kicked"]}
-        self.bump()
+        self.bump(notify=True)
 
-    def bump(self):
+    def bump(self, notify=False):
         self.version += 1
+        if notify:
+            self._broadcast_needed = True
 
     def join(self, pin, name, cid=""):
         cid = str(cid or "")[:40]
@@ -141,7 +145,8 @@ class Game:
         self.names.add(name.lower())
         if cid:
             self.cids[cid] = pid
-        self.bump()
+        # Join does NOT need to broadcast to all 200 players (saves 200x WS fanout per join)
+        self.bump(notify=False)
         return pid, name
 
     def active(self):
@@ -152,7 +157,9 @@ class Game:
         if p and not p["kicked"]:
             p["kicked"] = True
             self.names.discard(p["name"].lower())
-            self.bump()
+            self.bump(notify=False)
+            return True
+        return False
 
     def ordered(self):
         return sorted(self.active(), key=lambda p: (-p["score"], p["joined"]))
@@ -163,14 +170,14 @@ class Game:
         self.intro_until = time.monotonic() + self.read_time
         self.counts = [0, 0, 0, 0]
         self.answered = 0
-        self.bump()
+        self.bump(notify=True)
 
     def open_answers(self):
         q = self.questions[self.qi]
         self.phase = "question"
         self.q_start = time.monotonic()
         self.deadline = self.q_start + q["time"]
-        self.bump()
+        self.bump(notify=True)
 
     def answer(self, pid, qi, choice):
         self.tick()
@@ -226,7 +233,7 @@ class Game:
             else:
                 p["behind"] = None
         self.phase = "reveal"
-        self.bump()
+        self.bump(notify=True)
 
     def tick(self):
         now = time.monotonic()
@@ -321,6 +328,61 @@ class Game:
             v.update(rank=p["rank"], behind=p["behind"], streak=p["streak"], count=len(self.active()))
         return v
 
+    async def push_one(self, pid: str):
+        ws = self.sockets.get(pid)
+        if not ws:
+            return
+        try:
+            await asyncio.wait_for(ws.send_text(json.dumps(self.player_view(pid), separators=(",", ":"))), timeout=3.0)
+        except Exception:
+            if self.sockets.get(pid) is ws:
+                self.sockets.pop(pid, None)
+
+    async def broadcast_all(self):
+        self._broadcast_needed = False
+        if not self.sockets:
+            return
+        items = list(self.sockets.items())
+        # Pre-compute shared fields once so 200-player fanout takes < 2ms CPU
+        qmeta = self.qmeta(full=False) if self.phase in ("intro", "question") else None
+        opens_ms = self.ms(self.intro_until) if self.phase == "intro" else 0
+        rem_ms = self.ms(self.deadline) if self.phase == "question" else 0
+        read_ms = self.read_time * 1000
+        active_cnt = len(self.active())
+        total_q = len(self.questions)
+        ver = self.version
+        phase = self.phase
+        qi = self.qi
+
+        async def _send(pid, ws):
+            p = self.players.get(pid)
+            if not p:
+                msg = '{"phase":"unknown"}'
+            elif p["kicked"]:
+                msg = '{"phase":"kicked"}'
+            else:
+                v = {"v": ver, "phase": phase, "qi": qi, "total": total_q, "name": p["name"], "score": p["score"]}
+                if phase == "intro":
+                    v["question"] = qmeta
+                    v["opens_ms"] = opens_ms
+                    v["read_ms"] = read_ms
+                elif phase == "question":
+                    v["question"] = qmeta
+                    v["remaining_ms"] = rem_ms
+                    a = p["answers"].get(qi)
+                    v["my"] = a["c"] if a else None
+                elif phase in ("reveal", "leaderboard", "end"):
+                    v["result"] = p["last"] or {"answered": False, "ok": False, "pts": 0, "bonus": 0, "choice": None}
+                    v.update(rank=p["rank"], behind=p["behind"], streak=p["streak"], count=active_cnt)
+                msg = json.dumps(v, separators=(",", ":"))
+            try:
+                await asyncio.wait_for(ws.send_text(msg), timeout=3.0)
+            except Exception:
+                if self.sockets.get(pid) is ws:
+                    self.sockets.pop(pid, None)
+
+        await asyncio.gather(*(_send(pid, ws) for pid, ws in items), return_exceptions=True)
+
     def results_csv(self):
         buf = io.StringIO()
         w = csv.writer(buf)
@@ -343,7 +405,7 @@ class Game:
 QUESTIONS = load_questions(BASE / "questions.json")
 GAME = Game(
     QUESTIONS,
-    title=os.environ.get("QUIZ_TITLE") or "Beynimiz bizi necə aldadır?",
+    title="Qarabağ Universiteti — Viktorina",
     double_last=int(os.environ.get("DOUBLE_LAST", "3")),
     read_time=int(os.environ.get("READ_TIME", "5")),
 )
@@ -354,6 +416,8 @@ async def lifespan(app):
     async def ticker():
         while True:
             GAME.tick()
+            if GAME._broadcast_needed:
+                await GAME.broadcast_all()
             await asyncio.sleep(0.2)
 
     task = asyncio.create_task(ticker())
@@ -406,6 +470,50 @@ async def host_page(req: Request, key: str = ""):
     return HTMLResponse(HOST_HTML.replace("__TITLE__", GAME.title), headers=NOCACHE)
 
 
+@app.websocket("/ws")
+async def ws_player(ws: WebSocket, pid: str = ""):
+    await ws.accept()
+    if not pid or pid not in GAME.players:
+        try:
+            await ws.send_text('{"phase":"unknown"}')
+            await ws.close()
+        except Exception:
+            pass
+        return
+    GAME.sockets[pid] = ws
+    try:
+        await ws.send_text(json.dumps(GAME.player_view(pid), separators=(",", ":")))
+        while True:
+            raw = await ws.receive_text()
+            if raw == "ping":
+                p = GAME.players.get(pid)
+                if p:
+                    p["seen"] = time.time()
+                await ws.send_text('{"pong":1}')
+                continue
+            try:
+                msg = json.loads(raw)
+            except Exception:
+                continue
+            if msg.get("type") == "answer":
+                try:
+                    res = GAME.answer(pid, int(msg.get("qi", -1)), int(msg.get("choice", -1)))
+                    res["type"] = "ack"
+                    res["qi"] = int(msg.get("qi", -1))
+                    await ws.send_text(json.dumps(res, separators=(",", ":")))
+                    if GAME._broadcast_needed:
+                        await GAME.broadcast_all()
+                except HTTPException as e:
+                    await ws.send_text(json.dumps({"type": "ack", "ok": False, "reason": e.detail}, separators=(",", ":")))
+            elif msg.get("type") == "sync":
+                await ws.send_text(json.dumps(GAME.player_view(pid), separators=(",", ":")))
+    except (WebSocketDisconnect, Exception):
+        pass
+    finally:
+        if GAME.sockets.get(pid) is ws:
+            GAME.sockets.pop(pid, None)
+
+
 @app.post("/api/pin")
 async def api_pin(req: Request):
     b = await req.json()
@@ -427,7 +535,7 @@ async def api_join(req: Request):
 async def api_state(pid: str, v: int = -1):
     GAME.tick()
     p = GAME.players.get(pid)
-    if p and not p["kicked"] and v == GAME.version and GAME.phase not in ("question", "intro"):
+    if p and not p["kicked"] and v == GAME.version:
         p["seen"] = time.time()
         return JSONResponse({"same": True}, headers=NOCACHE)
     return JSONResponse(GAME.player_view(pid), headers=NOCACHE)
@@ -436,7 +544,10 @@ async def api_state(pid: str, v: int = -1):
 @app.post("/api/answer")
 async def api_answer(req: Request):
     b = await req.json()
-    return GAME.answer(str(b.get("pid")), int(b.get("qi", -1)), int(b.get("choice", -1)))
+    res = GAME.answer(str(b.get("pid")), int(b.get("qi", -1)), int(b.get("choice", -1)))
+    if GAME._broadcast_needed:
+        asyncio.create_task(GAME.broadcast_all())
+    return res
 
 
 @app.get("/api/host/state")
@@ -461,18 +572,22 @@ async def api_host_action(req: Request, key: str):
             g.to_reveal()
         elif g.phase == "reveal":
             g.phase = "end" if g.qi + 1 >= len(g.questions) else "leaderboard"
-            g.bump()
+            g.bump(notify=True)
         elif g.phase == "leaderboard":
             g.start_question(g.qi + 1)
     elif act == "kick":
-        g.kick(b.get("pid"))
+        kpid = b.get("pid")
+        if g.kick(kpid):
+            asyncio.create_task(g.push_one(kpid))
     elif act == "lock":
         g.locked = not g.locked
-        g.bump()
+        g.bump(notify=False)
     elif act == "restart":
         g.reset(keep_players=True)
     elif act == "new_game":
         g.reset(keep_players=False, new_pin=True)
+    if g._broadcast_needed:
+        await g.broadcast_all()
     return {"ok": True, "phase": g.phase}
 
 
@@ -482,7 +597,7 @@ async def results(key: str):
     return Response(
         GAME.results_csv(),
         media_type="text/csv; charset=utf-8",
-        headers={"Content-Disposition": 'attachment; filename="beynimiz_bizi_nece_aldadir_netice.csv"'},
+        headers={"Content-Disposition": 'attachment; filename="qarabag_universiteti_netice.csv"'},
     )
 
 
@@ -691,7 +806,7 @@ function update(){
 async function poll(){
  try{const r=await fetch('/api/host/state?key='+encodeURIComponent(KEY),{cache:'no-store'});if(!r.ok)throw 0;S=await r.json();}catch(e){return;}
  const k=S.phase+':'+S.qi+(S.phase==='lobby'?':'+S.pin:'');if(k!==viewKey){viewKey=k;render();}else update();}
-setInterval(poll,500);poll();
+setInterval(poll,700);poll();
 setInterval(()=>{if(!S)return;
  if(S.phase==='question'){const t=$('#tm');if(t){const s=Math.max(0,Math.ceil((deadline-performance.now())/1000));if(t.textContent!=s){t.textContent=s;if(s<=5&&s>0&&M.on&&M.ctx)M.tone(880,M.ctx.currentTime,.08,'square',.03);}}}
  if(S.phase==='intro'){const b=$('#pb');if(b)b.style.width=Math.max(0,(introEnd-performance.now())/(S.read_time*1000)*100)+'%';}},50);
@@ -733,6 +848,7 @@ PLAYER_HTML = r"""<!doctype html><html lang="az"><head><meta charset="utf-8">
 </style></head><body><div class="bgfx"><i></i><i></i><i></i></div><div id="app"></div>
 <script>""" + SHAPES_JS + r"""
 let timeUp=false,pid=null,pin='',S=null,ver=-1,viewKey='',deadline=0,opensAt=0,myChoice=null,pending=false,fails=0,lastVibe='';
+let ws=null,wsOpen=false,wsPing=null,wsRetry=null,ackTimer=null;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let cid=store.get('bq_cid');if(!cid){cid=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('bq_cid',cid);}
@@ -742,7 +858,7 @@ async function post1(url,body){let r;try{r=await tfetch(url,{method:'POST',heade
  if([429,502,503,504].includes(r.status))throw new Error('Server məşğuldur, yenidən cəhd edilir');
  const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.detail||'Server xətası');e.server=true;throw e;}return d;}
 function errBox(m){return m?`<div class="err">${esc(m)}</div>`:''}
-function showPin(msg=''){viewKey='pin';
+function showPin(msg=''){closeWS();viewKey='pin';
  $('#app').innerHTML=`<div class="center fade"><div class="logo">Viktorina!</div><div class="card box">
  <input id="pin" inputmode="numeric" maxlength="7" placeholder="Oyun PIN" autocomplete="off"><button class="btn dark" id="go">Daxil ol</button></div>${errBox(msg)}</div>`;
  const i=$('#pin');i.focus();i.onkeydown=e=>{if(e.key==='Enter')checkPin();};$('#go').onclick=checkPin;}
@@ -753,7 +869,7 @@ function showName(msg=''){viewKey='name';
  <input id="nm" maxlength="15" placeholder="Ləqəb (ad)" autocomplete="off" enterkeyhint="go"><button class="btn dark" id="go">Hazırdır, başla!</button></div>${errBox(msg)}</div>`;
  const i=$('#nm');i.focus();i.onkeydown=e=>{if(e.key==='Enter')join();};$('#go').onclick=join;}
 async function join(){const n=$('#nm').value.trim();if(n.length<2)return showName('Ən azı 2 hərf yazın');$('#go').disabled=true;
- try{const d=await post('/api/join',{pin,name:n,cid},3);pid=d.pid;store.set('bq_pid',pid);ver=-1;viewKey='';poll();}
+ try{const d=await post('/api/join',{pin,name:n,cid},3);pid=d.pid;store.set('bq_pid',pid);ver=-1;viewKey='';connectWS();poll();}
  catch(e){showName(e.message);}}
 const foot=()=>`<div class="foot"><span>${esc(S.name)}</span><span class="sc">${S.score}</span></div>`;
 const hdr=()=>`<div class="hdr"><span class="n">${S.qi+1} / ${S.total}</span><span>${S.question&&S.question.double?'x2 BAL':'Viktorina'}</span></div>`;
@@ -783,31 +899,52 @@ function render(){
   const vk=S.phase+S.qi;if(lastVibe!==vk&&S.phase==='reveal'){lastVibe=vk;vib(r.ok?120:[80,60,80]);}
   return;}
  if(S.phase==='kicked'){store.del('bq_pid');pid=null;showPin('Siz host tərəfindən oyundan çıxarıldınız.');}}
-async function answer(i){if(pending||myChoice!==null)return;pending=true;myChoice=i;vib(25);render();
- try{const d=await post('/api/answer',{pid,qi:S.qi,choice:i},3);if(!d.ok&&d.reason!=='already'){myChoice=null;timeUp=true;render();}}
+function applyState(d){
+ if(fails>=3)document.querySelector('.net')?.remove();fails=0;
+ if(d.same||d.pong)return;
+ if(d.type==='ack'){clearTimeout(ackTimer);pending=false;if(!d.ok&&d.reason!=='already'){myChoice=null;timeUp=true;render();}return;}
+ if(d.phase==='unknown'){store.del('bq_pid');pid=null;showPin('Sessiya bitib, yenidən qoşulun');return;}
+ const prevKey=viewKey;S=d;ver=d.v??-1;
+ if(S.phase==='intro'&&viewKey==='question:'+S.qi){S.phase='question';S.remaining_ms=Math.max(0,deadline-performance.now());return;}
+ if(S.phase==='intro'){opensAt=performance.now()+S.opens_ms;}
+ if(S.phase==='question'){deadline=performance.now()+S.remaining_ms;if(S.my!=null)myChoice=S.my;}
+ const k=S.phase+':'+S.qi;
+ if(k!==prevKey){if(S.phase==='question'&&!prevKey.startsWith('question:'+S.qi)){myChoice=S.my??null;timeUp=S.remaining_ms<=0;}viewKey=k;render();}}
+function closeWS(){clearInterval(wsPing);clearTimeout(wsRetry);wsOpen=false;if(ws){try{ws.close()}catch(e){}ws=null;}}
+function connectWS(){
+ if(!pid)return;closeWS();
+ const proto=location.protocol==='https:'?'wss:':'ws:';
+ try{ws=new WebSocket(`${proto}//${location.host}/ws?pid=${encodeURIComponent(pid)}`);}catch(e){return;}
+ ws.onopen=()=>{wsOpen=true;fails=0;document.querySelector('.net')?.remove();
+  wsPing=setInterval(()=>{if(ws&&ws.readyState===1)ws.send('ping');},22000);};
+ ws.onmessage=e=>{try{applyState(JSON.parse(e.data));}catch(err){}};
+ ws.onclose=()=>{wsOpen=false;clearInterval(wsPing);if(pid){wsRetry=setTimeout(connectWS,1500+Math.random()*2000);}};
+ ws.onerror=()=>{try{ws.close()}catch(e){}};}
+async function answerHTTP(qi,i){
+ try{const d=await post('/api/answer',{pid,qi,choice:i},3);if(!d.ok&&d.reason!=='already'){myChoice=null;timeUp=true;render();}}
  catch(e){myChoice=null;render();}finally{pending=false;}}
+async function answer(i){if(pending||myChoice!==null)return;pending=true;myChoice=i;vib(25);render();
+ const qi=S.qi;
+ if(wsOpen&&ws&&ws.readyState===1){
+  try{ws.send(JSON.stringify({type:'answer',qi,choice:i}));
+   ackTimer=setTimeout(()=>{if(pending)answerHTTP(qi,i);},2500);return;}catch(e){}
+ }
+ answerHTTP(qi,i);}
 setInterval(()=>{if(!S)return;
  if(S.phase==='question'&&myChoice===null&&!timeUp&&deadline&&performance.now()>deadline+300){timeUp=true;render();}
  if(S.phase==='intro'){const left=opensAt-performance.now();const rc=$('#rc'),rn=$('#rn');
   if(rc){rc.style.strokeDashoffset=352*(1-Math.max(0,left)/(S.read_ms||5000));rn.textContent=Math.max(0,Math.ceil(left/1000));}
-  if(left<=0){S.phase='question';S.remaining_ms=S.question.time*1000;deadline=opensAt+S.remaining_ms;myChoice=null;timeUp=false;viewKey='question:'+S.qi;render();poll();}}},50);
+  if(left<=0){S.phase='question';S.remaining_ms=S.question.time*1000;deadline=opensAt+S.remaining_ms;myChoice=null;timeUp=false;viewKey='question:'+S.qi;render();if(!wsOpen)poll();}}},50);
 async function poll(){if(!pid)return;
- try{const r=await tfetch(`/api/state?pid=${encodeURIComponent(pid)}&v=${ver}`,{cache:'no-store'},6000);if(!r.ok)throw 0;const d=await r.json();
-  if(fails>=3)document.querySelector('.net')?.remove();fails=0;if(d.same)return;
-  if(d.phase==='unknown'){store.del('bq_pid');pid=null;showPin('Sessiya bitib, yenidən qoşulun');return;}
-  const prevKey=viewKey;S=d;ver=d.v??-1;
-  if(S.phase==='intro'&&viewKey==='question:'+S.qi){S.phase='question';S.remaining_ms=Math.max(0,deadline-performance.now());return;}
-  if(S.phase==='intro'){opensAt=performance.now()+S.opens_ms;}
-  if(S.phase==='question'){deadline=performance.now()+S.remaining_ms;if(S.my!=null)myChoice=S.my;}
-  const k=S.phase+':'+S.qi;
-  if(k!==prevKey){if(S.phase==='question'&&!prevKey.startsWith('question:'+S.qi)){myChoice=S.my??null;timeUp=S.remaining_ms<=0;}viewKey=k;render();}
- }catch(e){if(++fails===3)document.body.insertAdjacentHTML('afterbegin','<div class="net" style="position:fixed;top:0;left:0;right:0;z-index:9">Bağlantı zəifdir...</div>');}}
-const PI={lobby:2000,intro:1000,question:1000,reveal:1500,leaderboard:1500,end:4000};
-function loop(){poll().finally(()=>setTimeout(loop,(S&&PI[S.phase]||1500)+Math.random()*300-150));}
+ try{const r=await tfetch(`/api/state?pid=${encodeURIComponent(pid)}&v=${ver}`,{cache:'no-store'},6000);if(!r.ok)throw 0;applyState(await r.json());
+ }catch(e){if(++fails===3&&!wsOpen)document.body.insertAdjacentHTML('afterbegin','<div class="net" style="position:fixed;top:0;left:0;right:0;z-index:9">Bağlantı zəifdir...</div>');}}
+function loop(){
+ const run=wsOpen?Promise.resolve():poll();
+ run.finally(()=>setTimeout(loop,(wsOpen?5000:2500)+Math.random()*600));}
 pid=store.get('bq_pid');
 const qp=new URLSearchParams(location.search).get('pin');
-if(pid){$('#app').innerHTML='<div class="center"><div class="spin"></div></div>';}
+if(pid){$('#app').innerHTML='<div class="center"><div class="spin"></div></div>';connectWS();poll();}
 else if(qp){checkPin(qp);}else showPin();
 loop();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&pid){if(!wsOpen)connectWS();else if(ws&&ws.readyState===1)ws.send('{"type":"sync"}');poll();}});
 </script></body></html>"""
