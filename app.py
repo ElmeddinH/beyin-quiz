@@ -439,6 +439,14 @@ async def serve_image(filename: str):
     raise HTTPException(404, "Şəkil tapılmadı")
 
 
+@app.get("/carx", response_class=HTMLResponse)
+async def carx_page():
+    p = BASE / "carx.html"
+    if not p.exists():
+        raise HTTPException(404, "Çarx səhifəsi tapılmadı")
+    return FileResponse(p, media_type="text/html; charset=utf-8", headers=NOCACHE)
+
+
 def check_key(key):
     if not key or not secrets.compare_digest(key, GAME.host_key):
         raise HTTPException(403, "Host açarı səhvdir")
