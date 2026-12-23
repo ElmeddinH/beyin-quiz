@@ -1,6 +1,6 @@
 [
   {
-    "q": "Tələbələrlə İş Mərkəzinin simvolu, yəni maskotu nədir?",
+    "q": "Tələbələrlə İş Mərkəzinin simvolu olan bu oyuncağın adı nədir?",
     "a": [
       "Moti",
       "Timi",
@@ -11,10 +11,10 @@
     "correct": [
       2
     ],
-    "image": ""
+    "image": "motomoto.jpg"
   },
   {
-    "q": "Universitetdə günə başlamazdan əvvəl kimlə göz-gözə gəlirik?",
+    "q": "Universitetdə günə başlamazdan əvvəl göz-gözə gəlirik?",
     "a": [
       "Rektorla",
       "Mühafizəçi ilə",
@@ -58,7 +58,7 @@
   {
     "q": "Şəkildəki şəxs kimdir?",
     "a": [
-      "Emin Əmrullayev",
+      "Kamran Məlikov",
       "Şahin Bayramov",
       "Elmar Mustafayev",
       "Samir Babayev"
